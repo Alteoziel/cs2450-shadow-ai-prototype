@@ -153,7 +153,7 @@
       </div>
       <div class="header-actions">
         <button class="quiet" id="theme" type="button">Dark mode</button>
-        <a class="quiet" href="/admin">Admin</a>
+        <a class="quiet" href="admin.html">Admin</a>
       </div>
     </header>
 
@@ -200,6 +200,7 @@
     </section>
 
   </main>
+  <script src="gateway.js"></script>
   <script>
     const SAMPLE = "Patient Maria Alvarez, DOB 03/14/1988, phone 435-555-0199, asked about tooth care. Her email is maria.alvarez@example.com and her SSN is 123-45-6789.";
     let promptId = null;
@@ -236,7 +237,7 @@
     async function submitPrompt() {
       document.querySelector("#result").classList.add("hidden");
       showMessage(document.querySelector("#form-message"), "error", "");
-      const response = await fetch("/api/v1/chat/scan", {
+      const response = await shadowFetch("/api/v1/chat/scan", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -275,7 +276,7 @@
     }
 
     async function confirmChoice(choice) {
-      const response = await fetch("/api/v1/chat/confirm", {
+      const response = await shadowFetch("/api/v1/chat/confirm", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ promptId, choice, model: modelBox.value }),
@@ -300,7 +301,7 @@
     }
 
     async function loadModels() {
-      const response = await fetch("/api/v1/models");
+      const response = await shadowFetch("/api/v1/models");
       const data = await response.json();
       const saved = localStorage.getItem("shadow-model");
       modelBox.innerHTML = "";
