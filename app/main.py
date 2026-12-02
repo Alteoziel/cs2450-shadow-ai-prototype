@@ -16,13 +16,21 @@ app.include_router(admin_router, prefix="/api/v1/admin")
 _ROOT = Path(__file__).resolve().parents[1]
 _DASHBOARD = _ROOT / "dashboard" / "index.html"
 _ADMIN = _ROOT / "dashboard" / "admin.html"
+_GATEWAY = _ROOT / "dashboard" / "gateway.js"
 
 
 @app.get("/")
+@app.get("/index.html")
 def employee_chat():
     return FileResponse(_DASHBOARD)
 
 
 @app.get("/admin")
+@app.get("/admin.html")
 def admin_page():
     return FileResponse(_ADMIN)
+
+
+@app.get("/gateway.js")
+def gateway_script():
+    return FileResponse(_GATEWAY, media_type="application/javascript")

@@ -116,12 +116,13 @@
       </div>
       <div class="actions">
         <button class="quiet" id="theme" type="button">Dark mode</button>
-        <a class="quiet" href="/">Employee chat</a>
+        <a class="quiet" href="index.html">Employee chat</a>
       </div>
     </header>
 
     <section id="login-panel">
       <h2>Sign in</h2>
+      <p class="meta">Demo password: cedar-demo</p>
       <label for="password">Admin password</label>
       <input id="password" type="password" autocomplete="current-password">
       <div class="actions">
@@ -175,6 +176,7 @@
     
     </div>
   </main>
+  <script src="gateway.js"></script>
   <script>
     const themeButton = document.querySelector("#theme");
     function syncThemeButton() {
@@ -205,7 +207,7 @@
     let modelsLoaded = false;
     async function loadModelFilter() {
       if (modelsLoaded) return;
-      const response = await fetch("/api/v1/models");
+      const response = await shadowFetch("/api/v1/models");
       const data = await response.json();
       const select = document.querySelector("#filter-model");
       data.models.forEach((model) => {
@@ -218,7 +220,7 @@
     }
 
     async function login() {
-      const response = await fetch("/api/v1/admin/login", {
+      const response = await shadowFetch("/api/v1/admin/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ password: document.querySelector("#password").value }),
@@ -233,12 +235,12 @@
     }
 
     async function logout() {
-      await fetch("/api/v1/admin/logout", { method: "POST" });
+      await shadowFetch("/api/v1/admin/logout", { method: "POST" });
       refresh();
     }
 
     async function refresh() {
-      const session = await fetch("/api/v1/admin/session");
+      const session = await shadowFetch("/api/v1/admin/session");
       const data = await session.json();
       document.querySelector("#login-panel").classList.toggle("hidden", data.ok);
       document.querySelector("#desk").classList.toggle("hidden", !data.ok);
@@ -257,7 +259,7 @@
     }
 
     async function loadKeys() {
-      const response = await fetch("/api/v1/admin/keys");
+      const response = await shadowFetch("/api/v1/admin/keys");
       const data = await response.json();
       fakeKey = data.fakeKey || fakeKey;
       document.querySelector("#key-status").textContent =
@@ -265,7 +267,7 @@
     }
 
     async function saveKeys() {
-      const response = await fetch("/api/v1/admin/keys", {
+      const response = await shadowFetch("/api/v1/admin/keys", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -294,7 +296,7 @@
     }
 
     async function clearKey(company) {
-      await fetch("/api/v1/admin/keys/clear", {
+      await shadowFetch("/api/v1/admin/keys/clear", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ company }),
@@ -308,7 +310,7 @@
       if (model) params.set("model", model);
       if (document.querySelector("#filter-blocked").checked) params.set("blocked", "true");
       const query = params.toString();
-      const response = await fetch("/api/v1/admin/log" + (query ? "?" + query : ""));
+      const response = await shadowFetch("/api/v1/admin/log" + (query ? "?" + query : ""));
       const data = await response.json();
       const log = document.querySelector("#log");
       log.innerHTML = "";
