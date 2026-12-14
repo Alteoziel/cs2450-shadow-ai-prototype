@@ -13,7 +13,7 @@ The log and any saved keys stay in this browser. A real company key is stored he
 ## Run
 
 ```powershell
-cd Shadow-AI-Gateway
+cd cs2450-shadow-ai-prototype
 py -3 -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements.txt
 copy .env.example .env
